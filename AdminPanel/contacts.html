@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Messages | Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/admin-style.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="document.querySelector('.admin-sidebar').classList.toggle('open')">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <a href="index.html" class="sidebar-brand"><i class="bi bi-shield-lock-fill"></i> Admin Panel</a>
+            <ul class="sidebar-nav">
+                <li><a href="index.html"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a></li>
+                <li><a href="plazas.html"><i class="bi bi-building"></i> Plazas</a></li>
+                <li><a href="issues.html"><i class="bi bi-exclamation-triangle-fill"></i> Issues</a></li>
+                <li><a href="notifications.html"><i class="bi bi-bell-fill"></i> Notifications</a></li>
+                <li><a href="contacts.html" class="active"><i class="bi bi-envelope-fill"></i> Contacts</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="theme-toggle-admin" id="themeToggle"><i class="bi bi-moon-fill"></i> <span>Dark
+                        Mode</span></button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <div>
+                    <h1>Contact Messages</h1>
+                    <p style="color: var(--text-muted); margin: 0;">View messages submitted through the community
+                        website's contact form.</p>
+                </div>
+            </div>
+
+            <div class="admin-table">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsBody">
+                        <tr>
+                            <td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Message Detail Modal -->
+    <div class="modal fade" id="messageModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Message Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="messageModalBody">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                        data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="assets/js/firebase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/admin-main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            contactsRef.orderBy('createdAt', 'desc').onSnapshot(snap => {
+                const tbody = document.getElementById('contactsBody');
+                if (snap.empty) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="admin-empty"><i class="bi bi-envelope-open"></i>No contact messages yet.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = '';
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const statusBadge = d.isRead
+                        ? '<span class="badge bg-secondary rounded-pill px-3 py-1">Read</span>'
+                        : '<span class="badge badge-pending rounded-pill px-3 py-1">New</span>';
+
+                    tbody.innerHTML += `<tr style="${!d.isRead ? 'font-weight: 600;' : ''}">
+                <td>${statusBadge}</td>
+                <td>${d.name}</td>
+                <td>${d.email}</td>
+                <td>${d.subject || '-'}</td>
+                <td style="color: var(--text-muted);">${formatDate(d.createdAt)}</td>
+                <td>
+                    <button class="btn btn-outline-primary btn-admin-sm me-1" onclick="viewMessage('${doc.id}')">
+                        <i class="bi bi-eye"></i> View
+                    </button>
+                    <button class="btn btn-outline-danger btn-admin-sm" onclick="deleteMessage('${doc.id}')">
+                        <i class="bi bi-trash3"></i>
+                    </button>
+                </td>
+            </tr>`;
+                });
+            });
+        });
+
+        async function viewMessage(id) {
+            try {
+                const doc = await contactsRef.doc(id).get();
+                if (!doc.exists) return;
+                const d = doc.data();
+
+                document.getElementById('messageModalBody').innerHTML = `
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                <small class="fw-bold d-block mb-1" style="color: var(--text-muted);">From</small>
+                <span class="fw-bold">${d.name}</span> &lt;${d.email}&gt;
+            </div>
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                <small class="fw-bold d-block mb-1" style="color: var(--text-muted);">Subject</small>
+                <span>${d.subject || 'No Subject'}</span>
+            </div>
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                <small class="fw-bold d-block mb-1" style="color: var(--text-muted);">Date</small>
+                <span>${formatDate(d.createdAt)}</span>
+            </div>
+            <div>
+                <small class="fw-bold d-block mb-1" style="color: var(--text-muted);">Message</small>
+                <p class="mb-0" style="line-height: 1.7;">${d.message}</p>
+            </div>`;
+
+                // Mark as read
+                if (!d.isRead) {
+                    await contactsRef.doc(id).update({ isRead: true });
+                }
+
+                new bootstrap.Modal(document.getElementById('messageModal')).show();
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm('Delete this message?')) return;
+            try {
+                await contactsRef.doc(id).delete();
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

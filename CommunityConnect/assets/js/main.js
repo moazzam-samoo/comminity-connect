@@ -1,313 +1,118 @@
 /**
- * Community Connect - Main JavaScript
+ * Community Connect — Main JavaScript
+ * Handles: Navbar scroll, theme toggle, plaza selector, scroll reveal
  */
 
+// ===== Theme (run immediately to prevent flash) =====
+(function () {
+    const saved = localStorage.getItem('cc-theme') || 'light';
+    document.documentElement.setAttribute('data-bs-theme', saved);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Navbar Scroll Effect
+
+    // ===== Navbar Scroll Effect =====
     const navbar = document.querySelector('.cc-navbar');
     if (navbar) {
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
         });
     }
 
-    // 2. Animated Counter for Statistics (Homepage)
-    const counters = document.querySelectorAll('.cc-counter');
-    const speed = 200; // The lower the slower
-
-    if (counters.length > 0) {
-        // Intersection Observer to trigger animation when visible
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const counterObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const updateCount = () => {
-                        const target = +counter.getAttribute('data-target');
-                        const count = +counter.innerText;
-
-                        // Lower inc to slow and higher to speed up
-                        const inc = target / speed;
-
-                        // Check if target is reached
-                        if (count < target) {
-                            // Add inc to count and output in counter
-                            counter.innerText = Math.ceil(count + inc);
-                            // Call function every ms
-                            setTimeout(updateCount, 10);
-                        } else {
-                            counter.innerText = target;
-                        }
-                    };
-                    updateCount();
-                    observer.unobserve(counter);
-                }
-            });
-        }, observerOptions);
-
-        counters.forEach(counter => {
-            counterObserver.observe(counter);
-        });
-    }
-});
-
-/**
- * Utility: Show Bootstrap Alert
- * @param {HTMLElement} container - DOM element to append the alert to
- * @param {string} message - Alert message
- * @param {string} type - Bootstrap alert type (success, danger, warning)
- */
-function showAlert(container, message, type = 'danger') {
-    const alertHTML = `
-        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    `;
-    container.innerHTML = alertHTML;
-}
-
-/**
- * Validation logic shared between forms
- */
-function validateForm(name, email, description) {
-    let errors = [];
-
-    if (!name || name.trim() === '') {
-        errors.push("Name cannot be empty.");
-    }
-
-    if (!email || email.trim() === '' || !email.includes('@')) {
-        errors.push("Please provide a valid email address containing '@'.");
-    }
-
-    if (!description || description.trim().length < 10) {
-        errors.push("Description must be at least 10 characters long.");
-    }
-
-    return errors;
-}
-
-/**
- * ============================================================================
- * Issues Dynamic Rendering and Filtering Logic
- * ============================================================================
- */
-const dummyIssues = [
-    { id: 1, title: 'Massive Pothole on 5th Ave', category: 'Infrastructure', location: '5th Ave & 42nd St', status: 'Pending', date: 'Oct 12, 2026' },
-    { id: 2, title: 'Garbage not collected for a week', category: 'Garbage', location: 'Sunset Blvd, Block 4', status: 'In Progress', date: 'Oct 10, 2026' },
-    { id: 3, title: 'Streetlight out in park', category: 'Electricity', location: 'Central Park South', status: 'Resolved', date: 'Oct 05, 2026' },
-    { id: 4, title: 'Burst water pipe flooding street', category: 'Water', location: 'Elm Street, Corner 12', status: 'Pending', date: 'Oct 14, 2026' },
-    { id: 5, title: 'Fallen tree blocking sidewalk', category: 'Infrastructure', location: 'Maple Drive', status: 'Resolved', date: 'Oct 01, 2026' },
-    { id: 6, title: 'Overflowing public bins', category: 'Garbage', location: 'Downtown Square', status: 'Pending', date: 'Oct 13, 2026' },
-    { id: 7, title: 'Exposed wiring near bus stop', category: 'Electricity', location: 'Station Road', status: 'In Progress', date: 'Oct 11, 2026' },
-    { id: 8, title: 'Leaking fire hydrant', category: 'Water', location: 'Pine Ave', status: 'Resolved', date: 'Sep 28, 2026' }
-];
-
-function getStatusBadgeClass(status) {
-    switch (status) {
-        case 'Pending': return 'bg-danger-subtle text-danger';
-        case 'In Progress': return 'bg-warning-subtle text-warning';
-        case 'Resolved': return 'bg-success-subtle text-success';
-        default: return 'bg-secondary-subtle text-secondary';
-    }
-}
-
-function getCategoryIcon(category) {
-    switch (category) {
-        case 'Garbage': return 'bi-trash3-fill';
-        case 'Water': return 'bi-droplet-fill';
-        case 'Infrastructure': return 'bi-cone-striped';
-        case 'Electricity': return 'bi-lightning-charge-fill';
-        default: return 'bi-clipboard-fill';
-    }
-}
-
-function renderIssues(issues) {
-    const container = document.getElementById('issuesContainer');
-    const noIssues = document.getElementById('noIssuesMessage');
-
-    if (!container) return;
-
-    container.innerHTML = '';
-
-    if (issues.length === 0) {
-        noIssues.classList.remove('d-none');
-    } else {
-        noIssues.classList.add('d-none');
-        issues.forEach(issue => {
-            const cardHTML = `
-                <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 cc-stat-card transition-all">
-                        <div class="card-body p-4 d-flex flex-column">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <span class="badge ${getStatusBadgeClass(issue.status)} rounded-pill px-3 py-2 fw-medium">
-                                    ${issue.status}
-                                </span>
-                                <small class="text-muted fw-medium">${issue.date}</small>
-                            </div>
-                            <h5 class="fw-bold mb-3 flex-grow-1">${issue.title}</h5>
-                            
-                            <div class="d-flex align-items-center mb-2 text-muted small">
-                                <i class="bi ${getCategoryIcon(issue.category)} me-2"></i>
-                                <span class="fw-medium">${issue.category}</span>
-                            </div>
-                            
-                            <div class="d-flex align-items-center text-muted small">
-                                <i class="bi bi-geo-alt-fill me-2"></i>
-                                <span>${issue.location}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            container.insertAdjacentHTML('beforeend', cardHTML);
-        });
-    }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('searchInput');
-    const categoryFilter = document.getElementById('categoryFilter');
-    const statusFilters = document.querySelectorAll('.filter-status');
-    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-
-    let currentStatus = 'All';
-
-    if (searchInput && categoryFilter) {
-        // Initial Render
-        renderIssues(dummyIssues);
-
-        // Filter logic
-        const filterIssues = () => {
-            const searchTerm = searchInput.value.toLowerCase();
-            const category = categoryFilter.value;
-
-            const filtered = dummyIssues.filter(issue => {
-                const matchesSearch = issue.title.toLowerCase().includes(searchTerm) ||
-                    issue.location.toLowerCase().includes(searchTerm);
-                const matchesCategory = category === 'All' || issue.category === category;
-                const matchesStatus = currentStatus === 'All' || issue.status === currentStatus;
-
-                return matchesSearch && matchesCategory && matchesStatus;
-            });
-
-            renderIssues(filtered);
-        };
-
-        searchInput.addEventListener('input', filterIssues);
-        categoryFilter.addEventListener('change', filterIssues);
-
-        // Status Filter Logic
-        if (statusFilters.length > 0) {
-            statusFilters.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    // Update active state
-                    statusFilters.forEach(b => {
-                        b.classList.remove('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-                        b.classList.add('btn-outline-secondary');
-                    });
-
-                    const target = e.currentTarget;
-                    target.classList.remove('btn-outline-secondary');
-                    target.classList.add('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-
-                    currentStatus = target.getAttribute('data-status');
-                    filterIssues();
-                });
-            });
-        }
-
-        // Clear Filters Logic
-        if (clearFiltersBtn) {
-            clearFiltersBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                categoryFilter.value = 'All';
-
-                if (statusFilters.length > 0) {
-                    statusFilters.forEach(b => {
-                        b.classList.remove('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-                        b.classList.add('btn-outline-secondary');
-                    });
-                    statusFilters[0].classList.remove('btn-outline-secondary');
-                    statusFilters[0].classList.add('btn-primary', 'active', 'cc-btn-primary', 'shadow-sm');
-                }
-
-                currentStatus = 'All';
-                filterIssues();
-            });
-        }
-    }
-});
-
-/**
- * ============================================================================
- * Dark Theme Switcher Logic
- * ============================================================================
- */
-function validateTheme() {
-    const htmlElement = document.documentElement;
-    const savedTheme = localStorage.getItem('cc-theme') || 'light';
-    htmlElement.setAttribute('data-bs-theme', savedTheme);
-}
-
-// Initial set to prevent flash
-validateTheme();
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Re-verify on load just in case
-    validateTheme();
-
-    // Bind button
+    // ===== Theme Toggle =====
     const themeToggles = document.querySelectorAll('.cc-theme-toggle');
     themeToggles.forEach(toggle => {
         toggle.addEventListener('click', () => {
-            const htmlElement = document.documentElement;
-            const currentTheme = htmlElement.getAttribute('data-bs-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-            htmlElement.setAttribute('data-bs-theme', newTheme);
-            localStorage.setItem('cc-theme', newTheme);
+            const html = document.documentElement;
+            const current = html.getAttribute('data-bs-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-bs-theme', next);
+            localStorage.setItem('cc-theme', next);
         });
     });
-});
 
-/**
- * ============================================================================
- * Scroll Reveal Animations Logic
- * ============================================================================
- */
-document.addEventListener('DOMContentLoaded', () => {
+    // ===== Plaza Selector =====
+    const plazaSelectors = document.querySelectorAll('#plazaSelector, .cc-plaza-selector');
+
+    // Load plazas from Firestore
+    if (typeof plazasRef !== 'undefined') {
+        plazasRef.orderBy('name').onSnapshot(snapshot => {
+            plazaSelectors.forEach(selector => {
+                const currentVal = selector.value;
+                selector.innerHTML = '<option value="all">All Plazas</option>';
+                snapshot.forEach(doc => {
+                    const plaza = doc.data();
+                    const option = document.createElement('option');
+                    option.value = doc.id;
+                    option.textContent = plaza.name;
+                    selector.appendChild(option);
+                });
+                // Restore selection
+                const savedPlaza = getCurrentPlaza();
+                if (savedPlaza && selector.querySelector(`option[value="${savedPlaza}"]`)) {
+                    selector.value = savedPlaza;
+                }
+            });
+        });
+    }
+
+    // Plaza change event
+    plazaSelectors.forEach(selector => {
+        selector.addEventListener('change', (e) => {
+            setCurrentPlaza(e.target.value);
+            // Sync other selectors on the same page
+            plazaSelectors.forEach(s => { if (s !== e.target) s.value = e.target.value; });
+        });
+    });
+
+    // ===== Scroll Reveal Animations =====
     const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-
     if (reveals.length > 0) {
-        const revealOptions = {
-            root: null,
-            rootMargin: '0px 0px -50px 0px',
-            threshold: 0.1
-        };
-
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    // Optional: Unobserve if you only want it to animate once
                     observer.unobserve(entry.target);
                 }
             });
-        }, revealOptions);
+        }, { root: null, rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
 
-        reveals.forEach(reveal => {
-            revealObserver.observe(reveal);
-        });
+        reveals.forEach(el => revealObserver.observe(el));
     }
 });
+
+// ===== Shared Utilities =====
+function showAlert(container, message, type = 'danger') {
+    container.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>`;
+}
+
+function validateForm(name, email, description) {
+    let errors = [];
+    if (!name || name.trim() === '') errors.push("Name cannot be empty.");
+    if (!email || !email.includes('@')) errors.push("Please provide a valid email.");
+    if (!description || description.trim().length < 10) errors.push("Description must be at least 10 characters.");
+    return errors;
+}
+
+function getCategoryIcon(category) {
+    const icons = {
+        'Garbage': 'bi-trash3-fill',
+        'Water': 'bi-droplet-fill',
+        'Infrastructure': 'bi-cone-striped',
+        'Electricity': 'bi-lightning-charge-fill'
+    };
+    return icons[category] || 'bi-clipboard-fill';
+}
+
+function getStatusBadgeClass(status) {
+    switch (status) {
+        case 'Pending': return 'badge-pending';
+        case 'In Progress': return 'badge-progress';
+        case 'Resolved': return 'badge-resolved';
+        default: return 'bg-secondary-subtle text-secondary';
+    }
+}
