@@ -14,6 +14,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
 </head>
 
 <body>
@@ -24,11 +25,12 @@
         <button class="close-btn" onclick="this.parentElement.classList.remove('active')">&times;</button>
     </div>
 
-    <!-- Navbar -->
+    <!-- ========== FLOATING PILL NAVBAR ========== -->
     <nav class="navbar navbar-expand-lg fixed-top cc-navbar">
-        <div class="container">
+        <div class="container-fluid px-3">
             <a class="navbar-brand fw-bold cc-brand" href="index.html">
-                <i class="bi bi-buildings me-2"></i>Community Connect
+                <img src="assets/images/logo.png" alt="Community Connect Logo" height="32" class="me-2">Community
+                Connect
             </a>
             <button class="navbar-toggler cc-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
@@ -36,7 +38,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto fw-medium gap-lg-3">
+                <ul class="navbar-nav mx-auto fw-medium gap-lg-2">
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="index.html">Home</a>
                     </li>
@@ -59,8 +61,7 @@
                         <a class="nav-link" href="contact.html">Contact</a>
                     </li>
                 </ul>
-                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-3 mt-4 mt-lg-0">
-                    <!-- Plaza Selector -->
+                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-2 mt-3 mt-lg-0">
                     <select class="cc-plaza-selector" id="plazaSelector">
                         <option value="all">All Plazas</option>
                     </select>
@@ -68,7 +69,7 @@
                         <i class="bi bi-moon-fill"></i>
                         <i class="bi bi-sun-fill" style="display:none;"></i>
                     </button>
-                    <a href="report.html" class="btn btn-sm rounded-pill px-4 py-2 cc-btn-primary shadow-sm">
+                    <a href="report.html" class="btn btn-sm rounded-pill cc-btn-primary shadow-sm">
                         Report Now
                     </a>
                 </div>
@@ -76,79 +77,93 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- ========== CINEMATIC HERO SECTION ========== -->
     <section class="cc-hero position-relative d-flex align-items-center">
+        <!-- Animated mesh overlay (in CSS ::before) -->
         <div class="cc-hero-shape shape-1"></div>
         <div class="cc-hero-shape shape-2"></div>
 
+        <!-- Floating particle dots -->
+        <div class="cc-hero-dot"></div>
+        <div class="cc-hero-dot"></div>
+        <div class="cc-hero-dot"></div>
+        <div class="cc-hero-dot"></div>
+        <div class="cc-hero-dot"></div>
+        <div class="cc-hero-dot"></div>
+
         <div class="container position-relative z-1">
-            <div class="row align-items-center">
-                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 reveal-left">
-                    <span class="badge rounded-pill px-3 py-2 mb-3 cc-badge-fade-in"
-                        style="background: var(--primary-subtle); color: var(--primary);">
-                        <i class="bi bi-megaphone-fill me-2"></i>Your Plaza, Your Voice
-                    </span>
-                    <h1 class="display-4 fw-extrabold mb-4 cc-hero-title">
-                        Report Issues.<br>
-                        <span class="text-primary">Build Community.</span>
-                    </h1>
-                    <p class="lead mb-5 cc-hero-desc">
-                        A real-time platform for plaza residents to report problems, track resolutions, and stay
-                        connected with community updates.
-                    </p>
-                    <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
-                        <a href="report.html" class="btn btn-lg rounded-pill px-5 py-3 cc-btn-primary shadow">
-                            Submit a Complaint <i class="bi bi-arrow-right ms-2"></i>
-                        </a>
-                        <a href="issues.html" class="btn btn-lg rounded-pill px-5 py-3 cc-btn-outline">
-                            View All Issues
-                        </a>
-                    </div>
+            <div class="text-center mx-auto reveal" style="max-width: 720px;">
+                <span class="badge rounded-pill px-3 py-2 mb-3 cc-badge-fade-in cc-hero-badge"
+                    style="background: rgba(255,255,255,0.1); color: #fff; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15);">
+                    <i class="bi bi-megaphone-fill me-2"></i>Your Plaza, Your Voice
+                </span>
+                <h1 class="display-5 fw-extrabold mb-3 cc-hero-title">
+                    Empower Your Plaza.<br>
+                    <span
+                        style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Transform
+                        Your
+                        Community.</span>
+                </h1>
+                <p class="lead mb-4 cc-hero-desc mx-auto" style="max-width: 560px;">
+                    A real-time platform for plaza residents to report problems, track resolutions, and stay
+                    connected with community updates.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
+                    <a href="report.html" class="btn btn-lg rounded-pill px-5 py-3 cc-btn-primary shadow">
+                        Submit a Complaint <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="issues.html" class="btn btn-lg rounded-pill px-5 py-3 cc-btn-outline">
+                        View All Issues
+                    </a>
                 </div>
-                <div class="col-lg-6 reveal-right">
-                    <div class="cc-hero-image-wrapper">
-                        <div id="hero-resolved-card" class="cc-floating-card cc-float-1 shadow-sm">
-                            <div class="cc-fc-icon">
-                                <i class="bi bi-check-circle-fill"></i>
-                            </div>
-                            <div class="cc-fc-text">
-                                <h6 class="fw-bold mb-0">Issue Resolved</h6>
-                                <small class="hero-resolved-text">Loading...</small>
-                            </div>
-                        </div>
 
-                        <div id="hero-progress-card" class="cc-floating-card cc-float-2 shadow-sm">
-                            <div class="cc-fc-icon" style="background: rgba(168, 85, 247, 0.2) !important;">
-                                <i class="bi bi-cone-striped"></i>
-                            </div>
-                            <div class="cc-fc-text">
-                                <h6 class="fw-bold mb-0">In Progress</h6>
-                                <small class="hero-progress-text">Loading...</small>
-                            </div>
+                <!-- Animated Stat Badges -->
+                <div class="d-flex flex-wrap justify-content-center gap-3 cc-hero-stats reveal delay-300">
+                    <div class="cc-hero-stat-badge">
+                        <div class="cc-stat-icon">
+                            <i class="bi bi-clipboard-data-fill"></i>
                         </div>
-
-                        <div id="hero-alert-card" class="cc-floating-card cc-float-3 shadow-sm"
-                            style="animation-delay: 3s;">
-                            <div class="cc-fc-icon" style="background: rgba(239, 68, 68, 0.2) !important;">
-                                <i class="bi bi-bell-fill"></i>
-                            </div>
-                            <div class="cc-fc-text">
-                                <h6 class="fw-bold mb-0">New Alert</h6>
-                                <small class="hero-alert-text">Loading...</small>
-                            </div>
+                        <div>
+                            <div class="cc-stat-number" id="heroStatTotal">0</div>
+                            <div class="cc-stat-label">Total Issues</div>
+                        </div>
+                    </div>
+                    <div class="cc-hero-stat-badge">
+                        <div class="cc-stat-icon cc-stat-icon--resolved">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div>
+                            <div class="cc-stat-number" id="heroStatResolved">0</div>
+                            <div class="cc-stat-label">Resolved</div>
+                        </div>
+                    </div>
+                    <div class="cc-hero-stat-badge">
+                        <div class="cc-stat-icon cc-stat-icon--pending">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <div>
+                            <div class="cc-stat-number" id="heroStatPending">0</div>
+                            <div class="cc-stat-label">In Progress</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Wave divider at bottom of hero -->
+        <div class="cc-wave-divider">
+            <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+                <path d="M0,40 C300,80 600,0 900,40 C1050,60 1150,50 1200,40 L1200,80 L0,80 Z"></path>
+            </svg>
+        </div>
     </section>
 
-    <!-- Live Statistics Section -->
+    <!-- ========== LIVE STATISTICS SECTION ========== -->
     <section class="py-5 position-relative z-2 cc-stats-section">
         <div class="container">
-            <div class="row g-4 justify-content-center">
+            <div class="row g-4 justify-content-center stagger-children">
                 <div class="col-md-4 col-sm-6 reveal delay-100">
-                    <div class="card border-0 rounded-4 text-center h-100 cc-stat-card p-4">
+                    <div class="card border-0 text-center h-100 cc-stat-card p-4">
                         <div class="card-body">
                             <div class="cc-icon-wrapper mb-3 mx-auto">
                                 <i class="bi bi-file-earmark-text"></i>
@@ -159,7 +174,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6 reveal delay-200">
-                    <div class="card border-0 rounded-4 text-center h-100 cc-stat-card p-4">
+                    <div class="card border-0 text-center h-100 cc-stat-card p-4">
                         <div class="card-body">
                             <div class="cc-icon-wrapper warning mb-3 mx-auto">
                                 <i class="bi bi-hourglass-split"></i>
@@ -170,7 +185,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6 reveal delay-300">
-                    <div class="card border-0 rounded-4 text-center h-100 cc-stat-card p-4">
+                    <div class="card border-0 text-center h-100 cc-stat-card p-4">
                         <div class="card-body">
                             <div class="cc-icon-wrapper success mb-3 mx-auto">
                                 <i class="bi bi-check2-all"></i>
@@ -184,47 +199,54 @@
         </div>
     </section>
 
-    <!-- How It Works -->
+    <!-- ========== HOW IT WORKS — VERTICAL TIMELINE ========== -->
     <section class="py-5 my-md-3">
-        <div class="container text-center">
-            <h2 class="fw-bold mb-2 reveal">How It Works</h2>
-            <p class="mb-5 reveal" style="color: var(--text-muted);">Three simple steps to make your community better.
-            </p>
-            <div class="row g-4 pt-2">
-                <div class="col-md-4 reveal delay-100">
-                    <div class="card border-0 rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 mb-3 opacity-40 fw-bold" style="color: var(--primary);">01</div>
-                        <h4 class="fw-bold h5">Spot an Issue</h4>
-                        <p style="color: var(--text-muted);">Notice a problem in your plaza — broken lights, garbage
-                            overflow, water leaks, or road damage.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal delay-200">
-                    <div class="card border-0 rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 mb-3 opacity-40 fw-bold" style="color: var(--primary);">02</div>
-                        <h4 class="fw-bold h5">Report It</h4>
-                        <p style="color: var(--text-muted);">Submit a quick report with details, location, and optional
-                            photo. It goes directly to the admin.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal delay-300">
-                    <div class="card border-0 rounded-4 h-100 p-4 text-center cc-stat-card">
-                        <div class="display-4 mb-3 opacity-40 fw-bold" style="color: var(--primary);">03</div>
-                        <h4 class="fw-bold h5">Track Progress</h4>
-                        <p style="color: var(--text-muted);">Admin reviews and updates the status in real-time. You see
-                            changes instantly on this platform.</p>
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-2 reveal">How It Works</h2>
+                <p class="reveal" style="color: var(--text-muted);">Three simple steps to make your community better.
+                </p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="cc-timeline">
+                        <div class="cc-timeline-step reveal delay-100" data-step="1">
+                            <div class="cc-timeline-card">
+                                <h4 class="fw-bold h5 mb-2"><i class="bi bi-search me-2"
+                                        style="color: var(--primary);"></i>Spot an Issue</h4>
+                                <p class="mb-0" style="color: var(--text-muted);">Notice a problem in your plaza —
+                                    broken lights, garbage overflow, water leaks, or road damage.</p>
+                            </div>
+                        </div>
+                        <div class="cc-timeline-step reveal delay-200" data-step="2">
+                            <div class="cc-timeline-card">
+                                <h4 class="fw-bold h5 mb-2"><i class="bi bi-pencil-square me-2"
+                                        style="color: var(--primary);"></i>Report It</h4>
+                                <p class="mb-0" style="color: var(--text-muted);">Submit a quick report with details,
+                                    location, and optional photo. It goes directly to the admin.</p>
+                            </div>
+                        </div>
+                        <div class="cc-timeline-step reveal delay-300" data-step="3">
+                            <div class="cc-timeline-card">
+                                <h4 class="fw-bold h5 mb-2"><i class="bi bi-graph-up-arrow me-2"
+                                        style="color: var(--primary);"></i>Track Progress</h4>
+                                <p class="mb-0" style="color: var(--text-muted);">Admin reviews and updates the status
+                                    in real-time. You see changes instantly on this platform.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Recent Issues Preview -->
+    <!-- ========== RECENT ISSUES ========== -->
     <section class="py-5">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center mb-4 reveal">
                 <h2 class="fw-bold mb-0">Recent Issues</h2>
-                <a href="issues.html" class="btn btn-sm rounded-pill px-4 cc-btn-outline">
+                <a href="issues.html" class="btn btn-sm rounded-pill px-4 cc-btn-outline"
+                    style="border-color: var(--border) !important; color: var(--text-primary) !important;">
                     View All <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
@@ -237,14 +259,15 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ========== FOOTER (Curved wave top) ========== -->
     <footer class="pt-5 pb-4 cc-footer">
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
-                    <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings me-2" style="color: var(--accent);"></i>Community Connect
-                    </a>
+                    <h4 class="mb-4 d-flex align-items-center fw-bold">
+                        <img src="assets/images/logo.png" alt="Community Connect Logo" height="28"
+                            class="me-2">Community Connect
+                    </h4>
                     <p class="text-white-50">
                         Empowering plaza communities to build better, cleaner, and safer neighborhoods through real-time
                         civic engagement.
@@ -295,7 +318,7 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/notifications.js"></script>
 
-    <!-- Homepage Live Stats -->
+    <!-- Homepage Live Stats (PRESERVED — identical logic) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Load live stats from Firestore
@@ -346,7 +369,6 @@
 
                 const plazaId = getCurrentPlaza();
 
-                // Fetch ordered issues, filter locally to avoid Firebase Composite Index requirement
                 issuesRef.orderBy('createdAt', 'desc').limit(20).onSnapshot(snapshot => {
                     container.innerHTML = '';
                     let count = 0;
@@ -354,7 +376,6 @@
                     snapshot.forEach(doc => {
                         const issue = { id: doc.id, ...doc.data() };
 
-                        // Local filter
                         if (plazaId !== 'all' && issue.plazaId !== plazaId) return;
 
                         if (count < 3) {
@@ -381,18 +402,18 @@
                 const icon = getCategoryIcon(issue.category);
 
                 const categoryColors = {
-                    'Garbage': 'rgba(16, 185, 129, 0.15)', // Emerland/Green
-                    'Water': 'rgba(6, 182, 212, 0.15)',    // Cyan
-                    'Infrastructure': 'rgba(249, 115, 22, 0.15)', // Orange
-                    'Electricity': 'rgba(234, 179, 8, 0.15)', // Yellow
-                    'Other': 'rgba(168, 85, 247, 0.15)'    // Purple
+                    'Garbage': 'rgba(16, 185, 129, 0.15)',
+                    'Water': 'rgba(6, 182, 212, 0.15)',
+                    'Infrastructure': 'rgba(249, 115, 22, 0.15)',
+                    'Electricity': 'rgba(234, 179, 8, 0.15)',
+                    'Other': 'rgba(168, 85, 247, 0.15)'
                 };
                 const hoverColor = categoryColors[issue.category] || categoryColors['Other'];
 
                 return `
                     <div class="col-md-6 col-lg-4">
                         <a href="issue-detail?id=${issue.id}" class="text-decoration-none d-block h-100">
-                            <div class="card border-0 rounded-4 h-100 cc-issue-card text-body" style="--card-hover-bg: ${hoverColor};">
+                            <div class="card border-0 h-100 cc-issue-card text-body" style="--card-hover-bg: ${hoverColor};">
                                 <div class="card-body p-4 d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-start mb-3">
                                     <span class="badge ${statusClass} rounded-pill px-3 py-2 fw-medium">${issue.status}</span>
@@ -427,82 +448,38 @@
                 return icons[category] || 'bi-clipboard-fill';
             }
 
-            // Load Dynamic Floating Cards
-            function loadFloatingCards() {
+            // Load Hero Stat Counters (animated counting)
+            function loadHeroStats() {
                 const plazaId = getCurrentPlaza();
+                let query = issuesRef;
+                if (plazaId !== 'all') {
+                    query = issuesRef.where('plazaId', '==', plazaId);
+                }
 
-                // Fetch ordered issues, filter locally to avoid Firebase Composite Index requirement
-                issuesRef.orderBy('createdAt', 'desc').limit(30).onSnapshot(snapshot => {
-                    let latestResolved = null;
-                    let latestProgress = null;
-
+                query.onSnapshot(snapshot => {
+                    let total = 0, pending = 0, resolved = 0;
                     snapshot.forEach(doc => {
-                        const issue = doc.data();
-
-                        // Local filter
-                        if (plazaId !== 'all' && issue.plazaId !== plazaId) return;
-
-                        if (!latestResolved && issue.status === 'Resolved') latestResolved = issue;
-                        if (!latestProgress && (issue.status === 'In Progress' || issue.status === 'Pending')) latestProgress = issue;
+                        total++;
+                        const status = doc.data().status;
+                        if (status === 'Pending' || status === 'In Progress') pending++;
+                        if (status === 'Resolved') resolved++;
                     });
 
-                    const resCard = document.getElementById('hero-resolved-card');
-                    if (resCard) {
-                        if (latestResolved) {
-                            resCard.querySelector('.hero-resolved-text').textContent =
-                                latestResolved.title.length > 20 ? latestResolved.title.substring(0, 20) + '...' : latestResolved.title;
-                        } else {
-                            resCard.querySelector('.hero-resolved-text').textContent = "None at this time";
-                        }
-                    }
-
-                    const progCard = document.getElementById('hero-progress-card');
-                    if (progCard) {
-                        if (latestProgress) {
-                            progCard.querySelector('.hero-progress-text').textContent =
-                                latestProgress.title.length > 20 ? latestProgress.title.substring(0, 20) + '...' : latestProgress.title;
-                        } else {
-                            progCard.querySelector('.hero-progress-text').textContent = "None at this time";
-                        }
-                    }
-                }, err => console.error("Floating cards issues error:", err));
-
-                // Latest Alert (Avoid composite index on isActive + createdAt)
-                notificationsRef.orderBy('createdAt', 'desc').limit(20).onSnapshot(snapshot => {
-                    const alertCard = document.getElementById('hero-alert-card');
-                    if (!alertCard) return;
-
-                    let latestAlert = null;
-                    const currentPlaza = getCurrentPlaza();
-
-                    snapshot.forEach(doc => {
-                        if (latestAlert) return;
-                        const notif = doc.data();
-
-                        // Local filter for isActive AND plazaId
-                        if (notif.isActive === true && (notif.plazaId === 'all' || notif.plazaId === currentPlaza || currentPlaza === 'all')) {
-                            latestAlert = notif;
-                        }
-                    });
-
-                    if (latestAlert) {
-                        alertCard.querySelector('.hero-alert-text').textContent =
-                            latestAlert.title.length > 25 ? latestAlert.title.substring(0, 25) + '...' : latestAlert.title;
-                    } else {
-                        alertCard.querySelector('.hero-alert-text').textContent = "No new alerts";
-                    }
-                }, err => console.error("Floating cards alerts error:", err));
+                    animateCounter('heroStatTotal', total);
+                    animateCounter('heroStatResolved', resolved);
+                    animateCounter('heroStatPending', pending);
+                });
             }
 
             loadStats();
             loadRecentIssues();
-            loadFloatingCards();
+            loadHeroStats();
 
             // Re-load when plaza changes
             window.addEventListener('plaza-changed', () => {
                 loadStats();
                 loadRecentIssues();
-                loadFloatingCards();
+                loadHeroStats();
             });
         });
     </script>

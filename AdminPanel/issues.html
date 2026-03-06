@@ -175,9 +175,14 @@
             <td><span class="badge ${badge} rounded-pill px-3 py-1">${issue.status}</span></td>
             <td style="color: var(--text-muted);">${formatDate(issue.createdAt)}</td>
             <td>
-                <button class="btn btn-outline-primary btn-admin-sm" onclick="openIssueModal('${issue.id}')">
-                    <i class="bi bi-eye"></i> View
-                </button>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary btn-admin-sm" onclick="openIssueModal('${issue.id}')" title="View Issue">
+                        <i class="bi bi-eye"></i> View
+                    </button>
+                    <button class="btn btn-outline-danger btn-admin-sm" onclick="deleteIssue('${issue.id}')" title="Delete Issue">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </div>
             </td>
         </tr>`;
             });
@@ -260,6 +265,19 @@
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Update Issue';
+            }
+        }
+
+        async function deleteIssue(id) {
+            if (!confirm('Are you sure you want to delete this issue? This action cannot be undone.')) {
+                return;
+            }
+            try {
+                await issuesRef.doc(id).delete();
+                // The onSnapshot listener will automatically re-render the table
+            } catch (err) {
+                alert('Error deleting issue: ' + err.message);
+                console.error(err);
             }
         }
     </script>

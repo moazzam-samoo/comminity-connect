@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "community-connect-4d5c3"
+  },
+  "targets": {
+    "community-connect-4d5c3": {
+      "hosting": {
+        "main": [
+          "community-connect-4d5c3"
+        ],
+        "admin": [
+          "cc-admin-4d5c3"
+        ]
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
 </head>
 
 <body>
@@ -21,17 +22,18 @@
     </div>
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top cc-navbar scrolled">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top cc-navbar">
+        <div class="container-fluid px-3">
             <a class="navbar-brand fw-bold cc-brand" href="index.html">
-                <i class="bi bi-buildings me-2"></i>Community Connect
+                <img src="assets/images/logo.png" alt="Community Connect Logo" height="32" class="me-2">Community
+                Connect
             </a>
             <button class="navbar-toggler cc-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto fw-medium gap-lg-3">
+                <ul class="navbar-nav mx-auto fw-medium gap-lg-2">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="report.html">Report
                             Issue</a></li>
@@ -43,19 +45,20 @@
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
-                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-3 mt-4 mt-lg-0">
+                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-2 mt-3 mt-lg-0">
                     <select class="cc-plaza-selector" id="plazaSelector">
                         <option value="all">All Plazas</option>
                     </select>
                     <button class="cc-theme-toggle" aria-label="Toggle Dark Mode">
                         <i class="bi bi-moon-fill"></i><i class="bi bi-sun-fill" style="display:none;"></i>
                     </button>
-                    <a href="report.html" class="btn btn-sm rounded-pill px-4 py-2 cc-btn-primary shadow-sm">Report
+                    <a href="report.html" class="btn btn-sm rounded-pill cc-btn-primary shadow-sm">Report
                         Now</a>
                 </div>
             </div>
         </div>
     </nav>
+
 
     <!-- Page Header -->
     <section class="py-5 cc-page-header">
@@ -167,9 +170,10 @@
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
-                    <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings me-2" style="color: var(--accent);"></i>Community Connect
-                    </a>
+                    <h4 class="mb-4 d-flex align-items-center fw-bold">
+                        <img src="assets/images/logo.png" alt="Community Connect Logo" height="28"
+                            class="me-2">Community Connect
+                    </h4>
                     <p class="text-white-50">Empowering plaza communities through real-time civic engagement.</p>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6">

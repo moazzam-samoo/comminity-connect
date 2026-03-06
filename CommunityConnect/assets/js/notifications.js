@@ -10,6 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const bannerText = document.getElementById('notificationText');
     const navBade = document.getElementById('navUnreadBadge');
 
+    // Setup banner dismissal logic (lasts until browser refresh/close)
+    if (banner) {
+        const closeBtn = banner.querySelector('.close-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                sessionStorage.setItem('cc_banner_dismissed', 'true');
+                banner.classList.remove('active');
+            });
+        }
+    }
+
     // Elements specific to returning the full feed (notifications.html)
     const container = document.getElementById('notificationsContainer');
     const noNotificationsMsg = document.getElementById('noNotificationsMsg');
@@ -49,7 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 1. Update the Notification Banner (Only show the MOST RECENT alert in banner)
             if (banner && bannerText) {
-                if (activeAlerts.length > 0) {
+                // Check if user has dismissed the banner in this session
+                const isDismissed = sessionStorage.getItem('cc_banner_dismissed') === 'true';
+
+                if (activeAlerts.length > 0 && !isDismissed) {
                     const latestNotif = activeAlerts[0];
                     const icon = getTypeIcon(latestNotif.type);
                     bannerText.innerHTML = `${icon} <strong>${latestNotif.title}</strong> — ${latestNotif.message}`;

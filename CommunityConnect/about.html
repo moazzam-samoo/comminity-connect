@@ -10,21 +10,23 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-lg fixed-top cc-navbar scrolled">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top cc-navbar">
+        <div class="container-fluid px-3">
             <a class="navbar-brand fw-bold cc-brand" href="index.html">
-                <i class="bi bi-buildings me-2"></i>Community Connect
+                <img src="assets/images/logo.png" alt="Community Connect Logo" height="32" class="me-2">Community
+                Connect
             </a>
             <button class="navbar-toggler cc-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto fw-medium gap-lg-3">
+                <ul class="navbar-nav mx-auto fw-medium gap-lg-2">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="report.html">Report Issue</a></li>
                     <li class="nav-item"><a class="nav-link" href="issues.html">All Issues</a></li>
@@ -35,11 +37,11 @@
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
-                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-3 mt-4 mt-lg-0">
+                <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-2 mt-3 mt-lg-0">
                     <button class="cc-theme-toggle" aria-label="Toggle Dark Mode">
                         <i class="bi bi-moon-fill"></i><i class="bi bi-sun-fill" style="display:none;"></i>
                     </button>
-                    <a href="report.html" class="btn btn-sm rounded-pill px-4 py-2 cc-btn-primary shadow-sm">Report
+                    <a href="report.html" class="btn btn-sm rounded-pill cc-btn-primary shadow-sm">Report
                         Now</a>
                 </div>
             </div>
@@ -62,9 +64,8 @@
         <div class="container">
             <div class="row align-items-center mb-5 pb-5 g-5">
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Community collaboration" class="img-fluid rounded-4 shadow-lg"
-                        style="border: 5px solid var(--bg-surface);">
+                    <img src="assets/images/community-img.png" alt="Community collaboration"
+                        class="img-fluid rounded-4 shadow-lg" style="border: 5px solid var(--bg-surface);">
                 </div>
                 <div class="col-lg-6">
                     <span class="badge rounded-pill px-3 py-2 mb-3"
@@ -140,7 +141,10 @@
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
                     <a class="navbar-brand fw-bold text-white fs-4 d-inline-block mb-3" href="index.html">
-                        <i class="bi bi-buildings me-2" style="color: var(--accent);"></i>Community Connect
+                        <h4 class="mb-0 d-flex align-items-center fw-bold">
+                            <img src="assets/images/logo.png" alt="Community Connect Logo" height="28"
+                                class="me-2">Community Connect
+                        </h4>
                     </a>
                     <p class="text-white-50">Empowering plaza communities through real-time civic engagement.</p>
                 </div>
